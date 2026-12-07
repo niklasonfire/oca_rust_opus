@@ -1,0 +1,22 @@
+[package]
+name = "oca-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "AES70 (OCA) object model: method dispatch, property access, per-session locking and the device object tree. `no_std`, allocation-optional."
+
+[dependencies]
+oca-types = { workspace = true }
+oca-codec = { workspace = true }
+
+[features]
+default = ["alloc"]
+## Enables the explicit pending capacity constructor and the `Vec<u8>` writer.
+## Default construction uses the inline table. Only the explicit capacity constructor
+## can allocate pending command storage, once at construction.
+alloc = ["oca-codec/alloc"]
+
+[lints]
+workspace = true

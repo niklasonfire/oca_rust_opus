@@ -1,0 +1,41 @@
+# Deliberately invalid: every validation rule in docs/device-yaml.md is broken here at
+# least once, so `oca-factory`'s test suite can assert on the exact error text. Do not
+# "fix" this file — the tests in tests/validation.rs depend on it staying broken in
+# exactly these ways.
+
+role: Root # the root block's Role must stay empty
+
+device:
+  # `name` is deliberately longer than the 64-byte capacity OcaDeviceManager reserves.
+  name: "This manufacturer-supplied device name is far too long to fit in sixty four bytes of storage"
+
+network:
+  port: 99999 # out of range 1-65535
+  bind_address: not-an-ip # not a valid IP address
+
+objects:
+  - role: Mute
+    class: OcaSwitch
+    positions: ["Off", "On"]
+    initial_position: 5 # only 2 positions exist
+
+  - role: Mute # duplicate of the sibling above
+    class: OcaSwich # typo: unknown class, did-you-mean OcaSwitch
+    ono: 10 # reserved range 1-4095
+
+  - role: "" # empty role: reserved for the root block
+    class: OcaTemperatureSensor
+    initial_reading: 500 # outside the default [-50, 100] range
+    ratio: 2.0 # not a property OcaTemperatureSensor has
+
+  - class: OcaDynamics # missing role
+    ono: 0 # ONo 0 is reserved and can never be assigned
+    function: squash # not a known dynamics function
+
+  - role: Duplicate ONo A
+    class: OcaSwitch
+    ono: 5000
+
+  - role: Duplicate ONo B
+    class: OcaSwitch
+    ono: 5000 # duplicate of the object above

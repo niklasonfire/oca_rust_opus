@@ -1,0 +1,28 @@
+[package]
+name = "oca-generated-tree"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "AES70 / OCA device stack — a device tree generated from YAML at build time, and the seam that proves it equals the factory's."
+
+[dependencies]
+oca-types = { workspace = true }
+oca-codec = { workspace = true }
+oca-core = { workspace = true }
+oca-classes = { workspace = true }
+
+[build-dependencies]
+oca-codegen = { path = "../oca-codegen" }
+
+[dev-dependencies]
+# `alloc` only so the seam test can marshal a property into a `Vec<u8>`; the generated tree
+# itself never allocates, which is the point of it.
+oca-codec = { workspace = true, features = ["alloc"] }
+oca-device = { workspace = true, features = ["alloc"] }
+oca-factory = { path = "../oca-factory" }
+oca-codegen = { path = "../oca-codegen" }
+
+[lints]
+workspace = true

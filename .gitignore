@@ -1,0 +1,20 @@
+/target
+**/*.rs.bk
+Cargo.lock.orig
+.DS_Store
+/.reference
+
+# codex-ticket worktrees
+/.claude/worktrees
+
+# Obtain standards and reference inputs from their publishers.
+*.[pP][dD][fF]
+*.[xX][mM][iI]
+*.[eE][aA][pP]
+/docs/spec/xmi-class-model.json
+/docs/spec/mandatory-members.json
+/docs/spec/LICENSE.OcaToolsAndDemos
+/docs/spec/model-diff.md
+/docs/spec/framework.md
+/docs/spec/class-structure.md
+/docs/spec/ocp1-wire-protocol.md

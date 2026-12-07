@@ -1,0 +1,11 @@
+# The smallest valid device description: one switch, everything else defaulted.
+#
+# - No `device:` or `network:` block: identity is blank, and the device listens on the
+#   default port 65000 with mDNS advertisement on.
+# - No `ono:`: the switch gets the first free application object number, 4096.
+# - No `positions:`/`initial_position:`: a two-position "Off"/"On" toggle, starting Off.
+#
+# See docs/device-yaml.md for the full defaulting rules.
+objects:
+  - role: Switch
+    class: OcaSwitch

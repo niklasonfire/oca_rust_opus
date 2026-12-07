@@ -1,0 +1,20 @@
+[package]
+name = "oca-classes"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "AES70 / OCA device stack — the generated control classes."
+
+[dependencies]
+oca-types = { workspace = true }
+oca-codec = { workspace = true }
+oca-core = { workspace = true }
+
+[features]
+default = ["alloc"]
+alloc = ["oca-core/alloc", "oca-codec/alloc"]
+
+[lints]
+workspace = true

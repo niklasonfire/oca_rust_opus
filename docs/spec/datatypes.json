@@ -1,0 +1,2993 @@
+{
+  "source": "AES70-2-2024 and AES70-3-2024, Annex A",
+  "generated_by": "tools/extract_datatypes.py",
+  "references": {
+    "occ": {
+      "url": "https://github.com/OCAAlliance/ocaalliance.github.io/blob/8026cc50a0b2d08298d70d8ea141174f3545f087/downloads/AES70-2-2024-AnnexA.xmi",
+      "sha256": "d1063a30d4cc0f069772bf5f0fca5579bf9b6cd6b280e897e0ab260dadf634e8"
+    },
+    "ocp": {
+      "url": "https://github.com/OCAAlliance/ocaalliance.github.io/blob/8026cc50a0b2d08298d70d8ea141174f3545f087/downloads/AES70-3-2024-AnnexA.xmi",
+      "sha256": "dc99badd9df9967fa986f2c88c46135efbf5274c82303ee012eb0fb7b2240682"
+    },
+    "legacy_media_connector": {
+      "url": "https://docs.deuso.de/AES70-OCC/Data%20Types/Deprecated%20Media%20Connector%20Datatypes.html#ocamediaconnectorid"
+    },
+    "notification_modes": {
+      "url": "https://docs.deuso.de/AES70-OCC/Data%20Types/Event%20%26%20Subscription%20Datatypes.html#ocanotificationdeliverymode"
+    },
+    "time_delivery": {
+      "url": "https://docs.deuso.de/AES70-OCC/Data%20Types/Time%20Source%20Datatypes.html#ocatimedeliverymechanism"
+    }
+  },
+  "base_types": {
+    "OcaArray1D": {
+      "source": "ocp"
+    },
+    "OcaBitSet16": {
+      "source": "ocp"
+    },
+    "OcaBitstring": {
+      "source": "ocp"
+    },
+    "OcaBlob": {
+      "source": "ocp"
+    },
+    "OcaBlobFixedLen": {
+      "source": "ocp"
+    },
+    "OcaBoolean": {
+      "source": "ocp"
+    },
+    "OcaFloat32": {
+      "source": "ocp"
+    },
+    "OcaFloat64": {
+      "source": "ocp"
+    },
+    "OcaInt8": {
+      "source": "ocp"
+    },
+    "OcaInt16": {
+      "source": "ocp"
+    },
+    "OcaInt32": {
+      "source": "ocp"
+    },
+    "OcaInt64": {
+      "source": "ocp"
+    },
+    "OcaList": {
+      "source": "ocp"
+    },
+    "OcaList32": {
+      "source": "ocp"
+    },
+    "OcaLongBlob": {
+      "source": "ocp"
+    },
+    "OcaMap": {
+      "source": "ocp"
+    },
+    "OcaMultiMap": {
+      "source": "ocp"
+    },
+    "OcaString": {
+      "source": "ocp"
+    },
+    "OcaUint8": {
+      "source": "ocp"
+    },
+    "OcaUint16": {
+      "source": "ocp"
+    },
+    "OcaUint32": {
+      "source": "ocp"
+    },
+    "OcaUint64": {
+      "source": "ocp"
+    }
+  },
+  "enums": {
+    "OcaActionObjectSearchResultFlags": {
+      "source": "occ",
+      "kind": "bitset",
+      "wire_size": 2,
+      "values": {
+        "ONo": 1,
+        "ClassIdentification": 2,
+        "ContainerPath": 4,
+        "Role": 8,
+        "Label": 16
+      }
+    },
+    "OcaApplicationNetworkCommand": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "None": 0,
+        "Prepare": 1,
+        "Start": 2
+      }
+    },
+    "OcaApplicationNetworkState": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Unknown": 0,
+        "NotReady": 1,
+        "Readying": 2
+      }
+    },
+    "OcaBaseDataType": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "None": 0,
+        "OcaBoolean": 1,
+        "OcaInt8": 2,
+        "OcaInt16": 3,
+        "OcaInt32": 4,
+        "OcaInt64": 5,
+        "OcaUint8": 6,
+        "OcaUint16": 7,
+        "OcaUint32": 8,
+        "OcaUint64": 9,
+        "OcaFloat32": 10,
+        "OcaFloat64": 11,
+        "OcaString": 12,
+        "OcaBitstring": 13,
+        "OcaBlob": 14,
+        "OcaBlobFixedLen": 15,
+        "OcaBit": 16
+      }
+    },
+    "OcaBlockConfigurability": {
+      "source": "occ",
+      "kind": "bitset",
+      "wire_size": 2,
+      "values": {
+        "ActionObjects": 1,
+        "SignalPaths": 2,
+        "DatasetObjects": 4
+      }
+    },
+    "OcaClassicalFilterShape": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Butterworth": 1,
+        "Bessel": 2,
+        "Chebyshev": 3,
+        "LinkwitzRiley": 4
+      }
+    },
+    "OcaComponent": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 2,
+      "values": {
+        "BootLoader": 0
+      }
+    },
+    "OcaDelayUnit": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Time": 1,
+        "Distance": 2,
+        "Samples": 3,
+        "Microseconds": 4,
+        "Milliseconds": 5,
+        "Centimeters": 6,
+        "Inches": 7,
+        "Feet": 8
+      }
+    },
+    "OcaDeviceGenericState": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "NormalOperation": 0,
+        "Initializaing": 1,
+        "Updating": 2,
+        "Fault": 3,
+        "ExpansionBase": 128
+      }
+    },
+    "OcaDeviceState": {
+      "source": "occ",
+      "kind": "bitset",
+      "wire_size": 2,
+      "values": {
+        "Operational": 1,
+        "Disabled": 2,
+        "Error": 4,
+        "Initializing": 8,
+        "Updating": 16
+      }
+    },
+    "OcaDynamicsFunction": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "None": 0,
+        "Compress": 1,
+        "Limit": 2,
+        "Expand": 3,
+        "Gate": 4
+      }
+    },
+    "OcaExecutableType": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Undefined": 0,
+        "Program": 1,
+        "Commandset": 2
+      }
+    },
+    "OcaFilterPassband": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "HiPass": 1,
+        "LowPass": 2,
+        "BandPass": 3,
+        "BandReject": 4,
+        "AllPass": 5
+      }
+    },
+    "OcaGenericEndState": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "CompletedNormally": 1,
+        "CompletedAbnormally": 2,
+        "Interrupted": 3,
+        "Failed": 4
+      }
+    },
+    "OcaGrouperMode": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Hierarchical": 1,
+        "PeerToPeer": 2
+      }
+    },
+    "OcaGrouperStatusChangeType": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "citizenAdded": 1,
+        "citizenDeleted": 2,
+        "citizenConnectionLost": 3,
+        "citizenConnectionReEstablished": 4,
+        "citizenError": 5,
+        "enrollment": 6,
+        "unEnrollment": 7
+      }
+    },
+    "OcaIODirection": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Input": 1,
+        "Output": 2
+      }
+    },
+    "OcaIP4AutoconfigMode": {
+      "source": "ocp",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "None": 0,
+        "DHCP": 1,
+        "DHCP_LINKLOCAL": 2,
+        "LINKLOCAL": 3
+      }
+    },
+    "OcaIP6AutoconfigMode": {
+      "source": "ocp",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "NONE": 0,
+        "SLAAC": 1,
+        "DHCP_STATELESS": 2,
+        "DHCP_STATEFUL": 3
+      }
+    },
+    "OcaIntervalBounds": {
+      "source": "occ",
+      "kind": "bitset",
+      "wire_size": 2,
+      "values": {
+        "MinOmitted": 1,
+        "MaxOmitted": 2,
+        "MinInclusive": 4,
+        "MaxInclusive": 8
+      }
+    },
+    "OcaJobDisposition": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "RunStarted": 1,
+        "ItemDeleted": 2,
+        "FailedToStart_TaskNotAvailable": 3,
+        "FailedToStart_TaskNotCompatible": 4,
+        "FailedToStart_ResourceUnavailable": 5,
+        "FailedToStart_DeviceError": 6
+      }
+    },
+    "OcaLevelDetectionLaw": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "None": 0,
+        "RMS": 1,
+        "Peak": 2
+      }
+    },
+    "OcaLevelMeterLaw": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "VU": 1,
+        "StandardVU": 2,
+        "PPM1": 3,
+        "PPM2": 4,
+        "LKFS": 5,
+        "RMS": 6,
+        "Peak": 7,
+        "ProprietaryValueBase": 128
+      }
+    },
+    "OcaLockState": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "NoLock": 0,
+        "LockNoWrite": 1,
+        "LockNoReadWrite": 2
+      }
+    },
+    "OcaMediaAccessMode": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "None": 0,
+        "Play": 1,
+        "Record": 2
+      }
+    },
+    "OcaMediaClockAvailability": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Unavailable": 0,
+        "Available": 1
+      }
+    },
+    "OcaMediaClockLockState": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Undefined": 0,
+        "Locked": 1,
+        "Synchronizing": 2,
+        "FreeRun": 3,
+        "Stopped": 4
+      }
+    },
+    "OcaMediaClockType": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "None": 0,
+        "Internal": 1,
+        "Network": 2,
+        "External": 3
+      }
+    },
+    "OcaMediaConnectorCommand": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "None": 0,
+        "Start": 1,
+        "Pause": 2
+      }
+    },
+    "OcaMediaConnectorElement": {
+      "source": "occ",
+      "kind": "bitset",
+      "wire_size": 2,
+      "values": {
+        "PinMap": 1,
+        "Connection": 2,
+        "Coding": 4,
+        "AlignmentLevel": 8,
+        "AlignmentGain": 16
+      }
+    },
+    "OcaMediaConnectorState": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Stopped": 0,
+        "SettingUp": 1,
+        "Running": 2,
+        "Paused": 3,
+        "Fault": 4
+      }
+    },
+    "OcaMediaFrameFormat": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Undefined": 0,
+        "RTP": 1,
+        "AAF": 2,
+        "CRF_MILAN": 3,
+        "IEC_61883_6": 4,
+        "USB_AUDIO_2_0": 5,
+        "ExtensionPoint": 65
+      }
+    },
+    "OcaMediaPlayOption": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Normal": 0,
+        "Autoclose": 1,
+        "RepeatInterval": 2
+      }
+    },
+    "OcaMediaRecorderPlayerState": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Idle": 0,
+        "Stopped": 1,
+        "Seeking": 2,
+        "Recording": 3,
+        "Playing": 4
+      }
+    },
+    "OcaMediaStreamCastMode": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Unknown": 0,
+        "Unicast": 1,
+        "Multicast": 2
+      }
+    },
+    "OcaMediaStreamEndpointCommand": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "None": 0,
+        "SetReady": 1,
+        "Connect": 2,
+        "ConnectAndStart": 3,
+        "Disconnect": 4,
+        "StopAndDisconnect": 5,
+        "Start": 6,
+        "Stop": 7
+      }
+    },
+    "OcaMediaStreamEndpointState": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Unknown": 0,
+        "NotReady": 1,
+        "Ready": 2,
+        "Connected": 3,
+        "Running": 4,
+        "ErrorHalt": 5
+      }
+    },
+    "OcaMediaStreamModeCapabilityDirection": {
+      "source": "occ",
+      "kind": "bitset",
+      "wire_size": 2,
+      "values": {
+        "Input": 1,
+        "Output": 2
+      }
+    },
+    "OcaMediaTrackFunction": {
+      "source": "occ",
+      "kind": "bitset",
+      "wire_size": 2,
+      "values": {
+        "PlayInPlayMode": 1,
+        "PlayInRecordMode": 2,
+        "RecordInRecordMode": 4
+      }
+    },
+    "OcaMediaTransportSessionState": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Unconfigured": 1,
+        "Configured": 2,
+        "ConnectedNotStreaming": 3,
+        "ConnectedStreaming": 4,
+        "Error": 5
+      }
+    },
+    "OcaMediaVolumePositionType": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 2,
+      "values": {
+        "Samples": 0,
+        "Seconds": 1
+      }
+    },
+    "OcaMuteState": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Muted": 1,
+        "Unmuted": 2
+      }
+    },
+    "OcaNetworkAdvertisingService": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "DNSSD": 0,
+        "MDNS_DNSSD": 1,
+        "NMOS": 2,
+        "ExpansionBase": 128
+      }
+    },
+    "OcaNetworkControlProtocol": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "None": 0,
+        "OCP01": 1,
+        "OCP02": 2,
+        "OCP03": 3
+      }
+    },
+    "OcaNetworkInterfaceCommand": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Start": 0,
+        "Stop": 1,
+        "Restart": 2
+      }
+    },
+    "OcaNetworkInterfaceState": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "NotReady": 0,
+        "Ready": 1,
+        "Fault": 2
+      }
+    },
+    "OcaNetworkLinkType": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "None": 0,
+        "EthernetWired": 1,
+        "EthernetWireless": 2,
+        "USB": 3,
+        "SerialP2P": 4
+      }
+    },
+    "OcaNetworkMediaProtocol": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "None": 0,
+        "AV3": 1,
+        "AVBTP": 2,
+        "Dante": 3,
+        "Cobranet": 4,
+        "AES67": 5,
+        "SMPTEAudio": 6,
+        "LiveWire": 7,
+        "ExtensionPoint": 65
+      }
+    },
+    "OcaNetworkMediaSourceOrSink": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "None": 0,
+        "Source": 1,
+        "Sink": 2
+      }
+    },
+    "OcaNetworkSignalChannelStatus": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "NotConnected": 0,
+        "Connected": 1,
+        "Muted": 2
+      }
+    },
+    "OcaNetworkStatus": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Unknown": 0,
+        "Ready": 1,
+        "StartingUp": 2,
+        "Stopped": 3
+      }
+    },
+    "OcaNotificationDeliveryMode": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Normal": 1,
+        "Lightweight": 2,
+        "Reliable": 1,
+        "Fast": 2
+      },
+      "supplement": "notification_modes"
+    },
+    "OcaObserverState": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "NotTriggered": 0,
+        "Triggered": 1
+      }
+    },
+    "OcaParameterMask": {
+      "source": "occ",
+      "kind": "bitset",
+      "wire_size": 2,
+      "values": {
+        "Par1": 1,
+        "Par2": 2,
+        "Par3": 4,
+        "Par4": 8,
+        "Par5": 16,
+        "Par6": 32,
+        "Par7": 64,
+        "Par8": 128,
+        "Par9": 256,
+        "Par10": 512,
+        "Par11": 1024,
+        "Par12": 2048,
+        "Par13": 4096,
+        "Par14": 8192,
+        "Par15": 16384,
+        "Par16": 32768
+      }
+    },
+    "OcaParametricEQShape": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "None": 0,
+        "PEQ": 1,
+        "LowShelv": 2,
+        "HighShelv": 3,
+        "LowPass": 4,
+        "HighPass": 5,
+        "BandPass": 6,
+        "AllPass": 7,
+        "Notch": 8,
+        "ToneControlLowFixed": 9,
+        "ToneControlLowSliding": 10,
+        "ToneControlHighFixed": 11,
+        "ToneControlHighSliding": 12
+      }
+    },
+    "OcaPolarityState": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "NonInverted": 1,
+        "Inverted": 2
+      }
+    },
+    "OcaPositionCoordinateSystem": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Robotic": 1,
+        "ItuAudioObjectBasedPolar": 2,
+        "ItuAudioObjectBasedCartesian": 3,
+        "ItuAudioSceneBasedPolar": 4,
+        "ItuAudioSceneBasedCartesian": 5,
+        "NAV": 6,
+        "ProprietaryBase": 128
+      }
+    },
+    "OcaPositionDescriptorFieldFlags": {
+      "source": "occ",
+      "kind": "bitset",
+      "wire_size": 2,
+      "values": {
+        "Field1": 1,
+        "Field2": 2,
+        "Field3": 4,
+        "Field4": 8,
+        "Field5": 16,
+        "Field6": 32
+      }
+    },
+    "OcaPowerState": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "None": 0,
+        "Working": 1,
+        "Standby": 2,
+        "Off": 3
+      }
+    },
+    "OcaPowerSupplyLocation": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Unspecified": 1,
+        "Internal": 2,
+        "External": 3
+      }
+    },
+    "OcaPowerSupplyState": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Off": 0,
+        "Unavailable": 1,
+        "Available": 2,
+        "Active": 3
+      }
+    },
+    "OcaPowerSupplyType": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "None": 0,
+        "Mains": 1,
+        "Battery": 2,
+        "Phantom": 3,
+        "Solar": 4
+      }
+    },
+    "OcaPresentationUnit": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "dBu": 0,
+        "dBV": 1,
+        "V": 2
+      }
+    },
+    "OcaProgramRunMode": {
+      "source": "occ",
+      "kind": "bitset",
+      "wire_size": 2,
+      "values": {
+        "ExecutionOrder": 1,
+        "RollbackOnError": 2
+      }
+    },
+    "OcaPropertyChangeType": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "CurrentChanged": 1,
+        "MinChanged": 2,
+        "MaxChanged": 3,
+        "ItemAdded": 4,
+        "ItemChanged": 5,
+        "ItemDeleted": 6
+      }
+    },
+    "OcaRamperCommand": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Enable": 1,
+        "Start": 2,
+        "Halt": 3
+      }
+    },
+    "OcaRamperInterpolationLaw": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Linear": 1,
+        "ReverseLinear": 2,
+        "Sine": 3,
+        "Exponential": 4
+      }
+    },
+    "OcaRamperState": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "NotInitialized": 1,
+        "Initialized": 2,
+        "Scheduled": 3,
+        "Enabled": 4,
+        "Ramping": 5
+      }
+    },
+    "OcaRelationalOperator": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "None": 0,
+        "Equality": 1,
+        "Inequality": 2,
+        "GreaterThan": 3,
+        "GreaterThanOrEqual": 4,
+        "LessThan": 5,
+        "LessThanOrEqual": 6
+      }
+    },
+    "OcaResetCause": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "PowerOn": 0,
+        "InternalError": 1,
+        "Upgrade": 2,
+        "ExternalRequest": 3,
+        "Unknown": 255
+      }
+    },
+    "OcaSamplingRateConverterType": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "None": 0,
+        "Synchronous": 1,
+        "Asynchronous": 2
+      }
+    },
+    "OcaSecurityType": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "None": 0,
+        "Default": 1
+      }
+    },
+    "OcaSensorReadingState": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Unknown": 0,
+        "Valid": 1,
+        "Underrange": 2,
+        "Overrange": 3,
+        "Error": 4
+      }
+    },
+    "OcaStatus": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "OK": 0,
+        "ProtocolVersionError": 1,
+        "DeviceError": 2,
+        "Locked": 3,
+        "BadFormat": 4,
+        "BadONo": 5,
+        "ParameterError": 6,
+        "ParameterOutOfRange": 7,
+        "NotImplemented": 8,
+        "InvalidRequest": 9,
+        "ProcessingFailed": 10,
+        "BadMethod": 11,
+        "PartiallySucceeded": 12,
+        "Timeout": 13,
+        "BufferOverflow": 14,
+        "PermissionDenied": 15,
+        "OutOfMemory": 16,
+        "Busy": 17
+      }
+    },
+    "OcaStreamConnectorStatus": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "NotAvailable": 0,
+        "Idle": 1,
+        "Connected": 2,
+        "Paused": 3
+      }
+    },
+    "OcaStreamStatus": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "NotConnected": 0,
+        "Connected": 1,
+        "Paused": 2
+      }
+    },
+    "OcaStreamType": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "None": 0,
+        "Unicast": 1,
+        "Multicast": 2
+      }
+    },
+    "OcaStringComparisonType": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Exact": 0,
+        "Substring": 1,
+        "Contains": 2,
+        "ExactCaseInsensitive": 3,
+        "SubstringCaseInsensitive": 4,
+        "ContainsCaseInsensitive": 5
+      }
+    },
+    "OcaSubscriptionManagerState": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Normal": 1,
+        "EventsDisabled": 2
+      }
+    },
+    "OcaSweepType": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Linear": 1,
+        "Logarithmic": 2,
+        "None": 0
+      }
+    },
+    "OcaTaskCommand": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "None": 0,
+        "Prepare": 1,
+        "Start": 3,
+        "Stop": 4,
+        "Abort": 5,
+        "Disable": 6,
+        "Clear": 7
+      }
+    },
+    "OcaTaskGenericState": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "None": 0,
+        "Idle": 1,
+        "Ready": 2,
+        "Running": 3,
+        "Ended": 4
+      }
+    },
+    "OcaTaskManagerState": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "None": 0,
+        "Enabled": 1,
+        "Disabled": 2
+      }
+    },
+    "OcaTaskSchedulerState": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Unknown": 0,
+        "Running": 1,
+        "Paused": 2,
+        "Draining": 3,
+        "Stopped": 4
+      }
+    },
+    "OcaTaskState": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "None": 0,
+        "NotPrepared": 1,
+        "Disabled": 2,
+        "Enabled": 3,
+        "Running": 4,
+        "Completed": 5,
+        "Failed": 6,
+        "Stopped": 7,
+        "Aborted": 8
+      }
+    },
+    "OcaTimeDeliveryMechanism": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Undefined": 0,
+        "Local": 1,
+        "Private": 2,
+        "NTP": 3,
+        "SNTP": 4,
+        "IEEE1588_2002": 5,
+        "IEEE1588_2008": 6,
+        "IEEE1588_2019": 7,
+        "IEEE8021AS": 8,
+        "StreamEndpoint": 9,
+        "AES11": 11,
+        "TerrestrialRadio": 12,
+        "GPS": 13,
+        "Galileo": 14,
+        "GLONASS": 15,
+        "Beidou": 16,
+        "INRSS": 17,
+        "ExpansionBase": 128,
+        "None": 1,
+        "IEEE1588v1": 5,
+        "IEEE1588v2": 6,
+        "IEEE1588v2_1": 7
+      },
+      "supplement": "time_delivery"
+    },
+    "OcaTimeMode": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Absolute": 1,
+        "Relative": 2
+      }
+    },
+    "OcaTimeReferenceType": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Undefined": 0,
+        "Local": 1,
+        "Private": 2,
+        "TAI": 3,
+        "ExpansionBase": 128
+      }
+    },
+    "OcaTimeSourceAvailability": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Unavailable": 0,
+        "Available": 1
+      }
+    },
+    "OcaTimeSourceSyncStatus": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Undefined": 0,
+        "Unsynchronized": 1,
+        "Synchronizing": 2,
+        "Synchronized": 3
+      }
+    },
+    "OcaUnitOfMeasure": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "Ampere": 4,
+        "DegreeCelsius": 2,
+        "Hertz": 1,
+        "None": 0,
+        "Ohm": 5,
+        "Volt": 3
+      }
+    },
+    "OcaWaveformType": {
+      "source": "occ",
+      "kind": "enum",
+      "wire_size": 1,
+      "values": {
+        "None": 0,
+        "DC": 1,
+        "Sine": 2,
+        "Square": 3,
+        "Impulse": 4,
+        "NoisePink": 5,
+        "NoiseWhite": 6,
+        "PolarityTest": 7
+      }
+    }
+  },
+  "structs": {
+    "OcaActionObjectSearchResult": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "Identification",
+          "type": "OcaObjectIdentification"
+        },
+        {
+          "name": "ContainerPath",
+          "type": "OcaList(OcaUint32)"
+        },
+        {
+          "name": "Role",
+          "type": "OcaString"
+        },
+        {
+          "name": "Label",
+          "type": "OcaString"
+        }
+      ]
+    },
+    "OcaBlockMember": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "MemberObjectIdentification",
+          "type": "OcaObjectIdentification"
+        },
+        {
+          "name": "ContainerObjectNumber",
+          "type": "OcaUint32"
+        }
+      ]
+    },
+    "OcaClassIdentification": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "ClassID",
+          "type": "OcaClassID"
+        },
+        {
+          "name": "ClassVersion",
+          "type": "OcaUint16"
+        }
+      ]
+    },
+    "OcaCommand": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "Method",
+          "type": "OcaMethod"
+        },
+        {
+          "name": "Parameters",
+          "type": "OcaList(OcaLongBlob)"
+        }
+      ]
+    },
+    "OcaCommandResult": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "Status",
+          "type": "OcaStatus"
+        },
+        {
+          "name": "Data",
+          "type": "OcaList(OcaLongBlob)"
+        }
+      ]
+    },
+    "OcaCommandSetResult": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "EndState",
+          "type": "OcaGenericEndState"
+        },
+        {
+          "name": "CommandResults",
+          "type": "OcaList(OcaCommandResult)"
+        }
+      ]
+    },
+    "OcaConstructionParameter": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "ID",
+          "type": "OcaPropertyID"
+        },
+        {
+          "name": "Value",
+          "type": "OcaBlob"
+        }
+      ]
+    },
+    "OcaCounter": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "ID",
+          "type": "OcaUint16"
+        },
+        {
+          "name": "Value",
+          "type": "OcaUint64"
+        },
+        {
+          "name": "InitialValue",
+          "type": "OcaUint64"
+        },
+        {
+          "name": "Role",
+          "type": "OcaString"
+        },
+        {
+          "name": "Notifiers",
+          "type": "OcaList(OcaUint32)"
+        }
+      ]
+    },
+    "OcaCounterNotifierFilterParameters": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "Threshold",
+          "type": "OcaUint64"
+        },
+        {
+          "name": "Operator",
+          "type": "OcaRelationalOperator"
+        },
+        {
+          "name": "Period",
+          "type": "OcaFloat32"
+        },
+        {
+          "name": "CountDelta",
+          "type": "OcaUint64"
+        }
+      ]
+    },
+    "OcaCounterSet": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "ID",
+          "type": "OcaBlob"
+        },
+        {
+          "name": "Counters",
+          "type": "OcaList(OcaCounter)"
+        }
+      ]
+    },
+    "OcaCounterUpdate": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "CounterSetID",
+          "type": "OcaBlob"
+        },
+        {
+          "name": "CounterID",
+          "type": "OcaUint16"
+        },
+        {
+          "name": "Value",
+          "type": "OcaUint64"
+        }
+      ]
+    },
+    "OcaCounterUpdateEventData": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "Updates",
+          "type": "OcaList(OcaCounterUpdate)"
+        }
+      ]
+    },
+    "OcaDBr": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "Value",
+          "type": "OcaFloat32"
+        },
+        {
+          "name": "Ref",
+          "type": "OcaFloat32"
+        }
+      ]
+    },
+    "OcaDatasetSearchResult": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "Object",
+          "type": "OcaBlockMember"
+        },
+        {
+          "name": "Name",
+          "type": "OcaString"
+        },
+        {
+          "name": "Type",
+          "type": "OcaString"
+        }
+      ]
+    },
+    "OcaDelayValue": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "DelayValue",
+          "type": "OcaFloat32"
+        },
+        {
+          "name": "DelayUnit",
+          "type": "OcaDelayUnit"
+        }
+      ]
+    },
+    "OcaDeviceOperationalState": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "Generic",
+          "type": "OcaDeviceGenericState"
+        },
+        {
+          "name": "Details",
+          "type": "OcaBlob"
+        }
+      ]
+    },
+    "OcaEvent": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "EmitterONo",
+          "type": "OcaUint32"
+        },
+        {
+          "name": "EventID",
+          "type": "OcaEventID"
+        }
+      ]
+    },
+    "OcaEventID": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "DefLevel",
+          "type": "OcaUint16"
+        },
+        {
+          "name": "EventIndex",
+          "type": "OcaUint16"
+        }
+      ]
+    },
+    "OcaGlobalTypeIdentifier": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "Organization",
+          "type": "OcaBlobFixedLen(3)"
+        },
+        {
+          "name": "ID",
+          "type": "OcaUint32"
+        }
+      ]
+    },
+    "OcaGroupException": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "ONo",
+          "type": "OcaUint32"
+        },
+        {
+          "name": "MethodID",
+          "type": "OcaMethodID"
+        },
+        {
+          "name": "Status",
+          "type": "OcaStatus"
+        }
+      ]
+    },
+    "OcaGrouperCitizen": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "Index",
+          "type": "OcaUint16"
+        },
+        {
+          "name": "ObjectPath",
+          "type": "OcaOPath"
+        },
+        {
+          "name": "Online",
+          "type": "OcaBoolean"
+        }
+      ]
+    },
+    "OcaGrouperEnrollment": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "GroupIndex",
+          "type": "OcaUint16"
+        },
+        {
+          "name": "CitizenIndex",
+          "type": "OcaUint16"
+        }
+      ]
+    },
+    "OcaGrouperGroup": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "Index",
+          "type": "OcaUint16"
+        },
+        {
+          "name": "Name",
+          "type": "OcaString"
+        },
+        {
+          "name": "ProxyONo",
+          "type": "OcaUint32"
+        }
+      ]
+    },
+    "OcaGrouperStatusChangeEventData": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "groupIndex",
+          "type": "OcaUint16"
+        },
+        {
+          "name": "citizenIndex",
+          "type": "OcaUint16"
+        },
+        {
+          "name": "changeType",
+          "type": "OcaGrouperStatusChangeType"
+        }
+      ]
+    },
+    "OcaIP4Gateway": {
+      "source": "ocp",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "DestinationPrefix",
+          "type": "OcaString"
+        },
+        {
+          "name": "GatewayAddress",
+          "type": "OcaString"
+        },
+        {
+          "name": "Metric",
+          "type": "OcaUint16"
+        }
+      ]
+    },
+    "OcaIP4NetworkSettings": {
+      "source": "ocp",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "AddressAndPrefix",
+          "type": "OcaString"
+        },
+        {
+          "name": "AutoconfigMode",
+          "type": "OcaIP4AutoconfigMode"
+        },
+        {
+          "name": "DhcpServerAddress",
+          "type": "OcaString"
+        },
+        {
+          "name": "DefaultGatewayAddress",
+          "type": "OcaString"
+        },
+        {
+          "name": "AdditionalGateways",
+          "type": "OcaList(OcaIP4Gateway)"
+        },
+        {
+          "name": "DnsServerAddresses",
+          "type": "OcaList(OcaString)"
+        },
+        {
+          "name": "AdditionalParameters",
+          "type": "OcaString"
+        }
+      ]
+    },
+    "OcaIP6Gateway": {
+      "source": "ocp",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "DestinationPrefix",
+          "type": "OcaString"
+        },
+        {
+          "name": "GatewayAddress",
+          "type": "OcaString"
+        },
+        {
+          "name": "Metric",
+          "type": "OcaUint16"
+        }
+      ]
+    },
+    "OcaIP6NetworkSettings": {
+      "source": "ocp",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "AddressAndPrefix",
+          "type": "OcaString"
+        },
+        {
+          "name": "AutoconfigMode",
+          "type": "OcaIP6AutoconfigMode"
+        },
+        {
+          "name": "LinkLocalAddress",
+          "type": "OcaString"
+        },
+        {
+          "name": "DhcpServerAddress",
+          "type": "OcaString"
+        },
+        {
+          "name": "DefaultGatewayAddress",
+          "type": "OcaString"
+        },
+        {
+          "name": "AdditionalGateways",
+          "type": "OcaList(OcaIP6Gateway)"
+        },
+        {
+          "name": "DnsServerAddresses",
+          "type": "OcaList(OcaString)"
+        },
+        {
+          "name": "AdditionalParameters",
+          "type": "OcaString"
+        }
+      ]
+    },
+    "OcaImpedance": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "Magnitude",
+          "type": "OcaFloat32"
+        },
+        {
+          "name": "Phase",
+          "type": "OcaFloat32"
+        }
+      ]
+    },
+    "OcaLibVolData_ParamSet": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "TargetBlockType",
+          "type": "OcaUint32"
+        },
+        {
+          "name": "ParData",
+          "type": "OcaBlob"
+        }
+      ]
+    },
+    "OcaLibVolIdentifier": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "Library",
+          "type": "OcaUint32"
+        },
+        {
+          "name": "ID",
+          "type": "OcaUint32"
+        }
+      ]
+    },
+    "OcaLibVolType": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "Authority",
+          "type": "OcaBlobFixedLen(3)"
+        },
+        {
+          "name": "ID",
+          "type": "OcaUint32"
+        }
+      ]
+    },
+    "OcaLibraryIdentifier": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "Type",
+          "type": "OcaLibVolType"
+        },
+        {
+          "name": "ONo",
+          "type": "OcaUint32"
+        }
+      ]
+    },
+    "OcaLogRecord": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "FunctionalCategory",
+          "type": "OcaUint32"
+        },
+        {
+          "name": "Severity",
+          "type": "OcaInt32"
+        },
+        {
+          "name": "EmitterONo",
+          "type": "OcaUint32"
+        },
+        {
+          "name": "Timestamp",
+          "type": "OcaTime"
+        },
+        {
+          "name": "Payload",
+          "type": "OcaBlob"
+        }
+      ]
+    },
+    "OcaManagerDescriptor": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "ObjectNumber",
+          "type": "OcaUint32"
+        },
+        {
+          "name": "Name",
+          "type": "OcaString"
+        },
+        {
+          "name": "ClassID",
+          "type": "OcaClassID"
+        },
+        {
+          "name": "ClassVersion",
+          "type": "OcaUint16"
+        }
+      ]
+    },
+    "OcaManufacturer": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "Name",
+          "type": "OcaString"
+        },
+        {
+          "name": "OrganizationID",
+          "type": "OcaBlobFixedLen(3)"
+        },
+        {
+          "name": "Website",
+          "type": "OcaString"
+        },
+        {
+          "name": "BusinessContact",
+          "type": "OcaString"
+        },
+        {
+          "name": "TechnicalContact",
+          "type": "OcaString"
+        }
+      ]
+    },
+    "OcaMatrixCommand": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "Coordinates",
+          "type": "OcaMatrixCoordinates"
+        },
+        {
+          "name": "ID",
+          "type": "OcaMethodID"
+        },
+        {
+          "name": "Parameters",
+          "type": "OcaList(OcaLongBlob)"
+        }
+      ]
+    },
+    "OcaMatrixCoordinates": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "X",
+          "type": "OcaUint16"
+        },
+        {
+          "name": "Y",
+          "type": "OcaUint16"
+        }
+      ]
+    },
+    "OcaMediaClockRate": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "NominalRate",
+          "type": "OcaFloat32"
+        },
+        {
+          "name": "PullRange",
+          "type": "OcaFloat32"
+        },
+        {
+          "name": "Accuracy",
+          "type": "OcaFloat32"
+        },
+        {
+          "name": "JitterMax",
+          "type": "OcaFloat32"
+        }
+      ]
+    },
+    "OcaMediaCoding": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "CodingSchemeID",
+          "type": "OcaUint16"
+        },
+        {
+          "name": "CodecParameters",
+          "type": "OcaString"
+        },
+        {
+          "name": "ClockONo",
+          "type": "OcaUint32"
+        }
+      ]
+    },
+    "OcaMediaConnection": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "Secure",
+          "type": "OcaBoolean"
+        },
+        {
+          "name": "StreamParameters",
+          "type": "OcaBlob"
+        },
+        {
+          "name": "StreamCastMode",
+          "type": "OcaMediaStreamCastMode"
+        },
+        {
+          "name": "StreamChannelCount",
+          "type": "OcaUint16"
+        }
+      ]
+    },
+    "OcaMediaConnectorStatus": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "ConnectorID",
+          "type": "OcaUint16"
+        },
+        {
+          "name": "State",
+          "type": "OcaMediaConnectorState"
+        },
+        {
+          "name": "ErrorCode",
+          "type": "OcaUint16"
+        }
+      ],
+      "supplement": "legacy_media_connector"
+    },
+    "OcaMediaSinkConnector": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "IDInternal",
+          "type": "OcaUint16"
+        },
+        {
+          "name": "IDExternal",
+          "type": "OcaString"
+        },
+        {
+          "name": "Connection",
+          "type": "OcaMediaConnection"
+        },
+        {
+          "name": "AvailableCodings",
+          "type": "OcaList(OcaMediaCoding)"
+        },
+        {
+          "name": "PinCount",
+          "type": "OcaUint16"
+        },
+        {
+          "name": "ChannelPinMap",
+          "type": "OcaMultiMap(OcaUint16, OcaPortID)"
+        },
+        {
+          "name": "AlignmentLevel",
+          "type": "OcaFloat32"
+        },
+        {
+          "name": "AlignmentGain",
+          "type": "OcaFloat32"
+        },
+        {
+          "name": "CurrentCoding",
+          "type": "OcaMediaCoding"
+        }
+      ],
+      "supplement": "legacy_media_connector"
+    },
+    "OcaMediaSinkConnectorChangedEventData": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "SinkConnector",
+          "type": "OcaMediaSinkConnector"
+        },
+        {
+          "name": "ChangeType",
+          "type": "OcaPropertyChangeType"
+        },
+        {
+          "name": "ChangedElement",
+          "type": "OcaMediaConnectorElement"
+        }
+      ]
+    },
+    "OcaMediaSourceConnector": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "IDInternal",
+          "type": "OcaUint16"
+        },
+        {
+          "name": "IDExternal",
+          "type": "OcaString"
+        },
+        {
+          "name": "Connection",
+          "type": "OcaMediaConnection"
+        },
+        {
+          "name": "AvailableCodings",
+          "type": "OcaList(OcaMediaCoding)"
+        },
+        {
+          "name": "PinCount",
+          "type": "OcaUint16"
+        },
+        {
+          "name": "ChannelPinMap",
+          "type": "OcaMap(OcaUint16, OcaPortID)"
+        },
+        {
+          "name": "AlignmentLevel",
+          "type": "OcaFloat32"
+        },
+        {
+          "name": "CurrentCoding",
+          "type": "OcaMediaCoding"
+        }
+      ],
+      "supplement": "legacy_media_connector"
+    },
+    "OcaMediaSourceConnectorChangedEventData": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "SourceConnector",
+          "type": "OcaMediaSourceConnector"
+        },
+        {
+          "name": "ChangeType",
+          "type": "OcaPropertyChangeType"
+        },
+        {
+          "name": "ChangedElement",
+          "type": "OcaMediaConnectorElement"
+        }
+      ]
+    },
+    "OcaMediaStreamEndpoint": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "IDInternal",
+          "type": "OcaUint32"
+        },
+        {
+          "name": "IDExternal",
+          "type": "OcaBlob"
+        },
+        {
+          "name": "Direction",
+          "type": "OcaIODirection"
+        },
+        {
+          "name": "UserLabel",
+          "type": "OcaString"
+        },
+        {
+          "name": "NetworkAssignmentIDs",
+          "type": "OcaList(OcaUint16)"
+        },
+        {
+          "name": "StreamModeCapabilityIDs",
+          "type": "OcaList(OcaUint16)"
+        },
+        {
+          "name": "ClockONo",
+          "type": "OcaUint32"
+        },
+        {
+          "name": "ChannelMapDynamic",
+          "type": "OcaBoolean"
+        },
+        {
+          "name": "ChannelMap",
+          "type": "OcaMultiMap(OcaUint16, OcaPortID)"
+        },
+        {
+          "name": "AlignmentLevel",
+          "type": "OcaFloat32"
+        },
+        {
+          "name": "CurrentStreamMode",
+          "type": "OcaMediaStreamMode"
+        },
+        {
+          "name": "SecurityType",
+          "type": "OcaSecurityType"
+        },
+        {
+          "name": "StreamCastMode",
+          "type": "OcaMediaStreamCastMode"
+        },
+        {
+          "name": "AdaptationData",
+          "type": "OcaBlob"
+        },
+        {
+          "name": "RedundantSetID",
+          "type": "OcaUint16"
+        }
+      ]
+    },
+    "OcaMediaStreamEndpointStatus": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "State",
+          "type": "OcaMediaStreamEndpointState"
+        },
+        {
+          "name": "ErrorCode",
+          "type": "OcaUint16"
+        }
+      ]
+    },
+    "OcaMediaStreamMode": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "FrameFormat",
+          "type": "OcaMediaFrameFormat"
+        },
+        {
+          "name": "EncodingType",
+          "type": "OcaString"
+        },
+        {
+          "name": "SamplingRate",
+          "type": "OcaFloat32"
+        },
+        {
+          "name": "ChannelCount",
+          "type": "OcaUint16"
+        },
+        {
+          "name": "PacketTime",
+          "type": "OcaFloat32"
+        }
+      ]
+    },
+    "OcaMediaTransportSession": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "IDInternal",
+          "type": "OcaUint32"
+        },
+        {
+          "name": "IDExternal",
+          "type": "OcaBlob"
+        },
+        {
+          "name": "UserLabel",
+          "type": "OcaString"
+        },
+        {
+          "name": "StreamingEnabled",
+          "type": "OcaBoolean"
+        },
+        {
+          "name": "AdaptationData",
+          "type": "OcaBlob"
+        },
+        {
+          "name": "Connections",
+          "type": "OcaList(OcaMediaTransportSessionConnection)"
+        },
+        {
+          "name": "ConnectionStates",
+          "type": "OcaMap(OcaUint32, OcaMediaTransportSessionConnectionState)"
+        }
+      ]
+    },
+    "OcaMediaTransportSessionConnection": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "ID",
+          "type": "OcaUint32"
+        },
+        {
+          "name": "LocalEndpointID",
+          "type": "OcaUint32"
+        },
+        {
+          "name": "RemoteEndpointID",
+          "type": "OcaBlob"
+        }
+      ]
+    },
+    "OcaMediaTransportSessionConnectionState": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "LocalEndpointState",
+          "type": "OcaMediaStreamEndpointState"
+        },
+        {
+          "name": "RemoteEndpointState",
+          "type": "OcaMediaStreamEndpointState"
+        }
+      ]
+    },
+    "OcaMediaTransportSessionStatus": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "State",
+          "type": "OcaMediaTransportSessionState"
+        },
+        {
+          "name": "AdaptationData",
+          "type": "OcaBlob"
+        }
+      ]
+    },
+    "OcaMediaTransportTimingParameters": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "MinReceiveBufferCapacity",
+          "type": "OcaFloat32"
+        },
+        {
+          "name": "MaxReceiveBufferCapacity",
+          "type": "OcaFloat32"
+        },
+        {
+          "name": "TransmissionTimeVariation",
+          "type": "OcaFloat32"
+        }
+      ]
+    },
+    "OcaMediaVolumePosition": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "PositionType",
+          "type": "OcaMediaVolumePositionType"
+        },
+        {
+          "name": "Position",
+          "type": "OcaUint64"
+        }
+      ]
+    },
+    "OcaMethod": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "ONo",
+          "type": "OcaUint32"
+        },
+        {
+          "name": "MethodID",
+          "type": "OcaMethodID"
+        }
+      ]
+    },
+    "OcaMethodID": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "DefLevel",
+          "type": "OcaUint16"
+        },
+        {
+          "name": "MethodIndex",
+          "type": "OcaUint16"
+        }
+      ]
+    },
+    "OcaModelDescription": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "Manufacturer",
+          "type": "OcaString"
+        },
+        {
+          "name": "Name",
+          "type": "OcaString"
+        },
+        {
+          "name": "Version",
+          "type": "OcaString"
+        }
+      ]
+    },
+    "OcaModelGUID": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "Reserved",
+          "type": "OcaBlobFixedLen(1)"
+        },
+        {
+          "name": "MfrCode",
+          "type": "OcaBlobFixedLen(3)"
+        },
+        {
+          "name": "ModelCode",
+          "type": "OcaBlobFixedLen(4)"
+        }
+      ]
+    },
+    "OcaNetworkAdvertisingMechanism": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "Service",
+          "type": "OcaNetworkAdvertisingService"
+        },
+        {
+          "name": "Parameters",
+          "type": "OcaString"
+        }
+      ]
+    },
+    "OcaNetworkInterfaceAssignment": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "ID",
+          "type": "OcaUint16"
+        },
+        {
+          "name": "NetworkInterfaceONo",
+          "type": "OcaUint32"
+        },
+        {
+          "name": "NetworkBindingParameters",
+          "type": "OcaBlob"
+        },
+        {
+          "name": "SecurityKeyIdentities",
+          "type": "OcaList(OcaString)"
+        },
+        {
+          "name": "AdvertisingMechanisms",
+          "type": "OcaList(OcaNetworkAdvertisingMechanism)"
+        }
+      ]
+    },
+    "OcaNetworkInterfaceStatus": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "State",
+          "type": "OcaNetworkInterfaceState"
+        },
+        {
+          "name": "AdaptationData",
+          "type": "OcaBlob"
+        }
+      ]
+    },
+    "OcaNetworkStatistics": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "rxPacketErrors",
+          "type": "OcaUint32"
+        },
+        {
+          "name": "txPacketErrors",
+          "type": "OcaUint32"
+        }
+      ]
+    },
+    "OcaNetworkSystemInterfaceID": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "SystemInterfaceHandle",
+          "type": "OcaBlob"
+        },
+        {
+          "name": "MyNetworkAddress",
+          "type": "OcaBlob"
+        }
+      ]
+    },
+    "OcaOPath": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "HostID",
+          "type": "OcaBlob"
+        },
+        {
+          "name": "ONo",
+          "type": "OcaUint32"
+        }
+      ]
+    },
+    "OcaObjectIdentification": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "ONo",
+          "type": "OcaUint32"
+        },
+        {
+          "name": "ClassIdentification",
+          "type": "OcaClassIdentification"
+        }
+      ]
+    },
+    "OcaObjectListEventData": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "objectList",
+          "type": "OcaList(OcaUint32)"
+        }
+      ]
+    },
+    "OcaObservationEventData": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "Reading",
+          "type": "OcaFloat64"
+        }
+      ]
+    },
+    "OcaObservationListEventData": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "Reading",
+          "type": "OcaList(OcaFloat64)"
+        }
+      ]
+    },
+    "OcaPort": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "Owner",
+          "type": "OcaUint32"
+        },
+        {
+          "name": "ID",
+          "type": "OcaPortID"
+        },
+        {
+          "name": "Role",
+          "type": "OcaString"
+        }
+      ]
+    },
+    "OcaPortClockMapEntry": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "ClockONo",
+          "type": "OcaUint32"
+        },
+        {
+          "name": "SRCType",
+          "type": "OcaSamplingRateConverterType"
+        }
+      ]
+    },
+    "OcaPortID": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "Direction",
+          "type": "OcaIODirection"
+        },
+        {
+          "name": "Index",
+          "type": "OcaUint16"
+        }
+      ]
+    },
+    "OcaPortIdentification": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "Owner",
+          "type": "OcaUint32"
+        },
+        {
+          "name": "ID",
+          "type": "OcaPortID"
+        }
+      ]
+    },
+    "OcaPositionDescriptor": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "CoordinateSystem",
+          "type": "OcaPositionCoordinateSystem"
+        },
+        {
+          "name": "FieldFlags",
+          "type": "OcaPositionDescriptorFieldFlags"
+        },
+        {
+          "name": "Values",
+          "type": "OcaArray1D(OcaFloat32, 6)"
+        }
+      ]
+    },
+    "OcaProduct": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "Name",
+          "type": "OcaString"
+        },
+        {
+          "name": "ModelID",
+          "type": "OcaString"
+        },
+        {
+          "name": "RevisionLevel",
+          "type": "OcaString"
+        },
+        {
+          "name": "BrandName",
+          "type": "OcaString"
+        },
+        {
+          "name": "UUID",
+          "type": "OcaString"
+        },
+        {
+          "name": "Description",
+          "type": "OcaString"
+        }
+      ]
+    },
+    "OcaProgramResult": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "EndState",
+          "type": "OcaGenericEndState"
+        },
+        {
+          "name": "Data",
+          "type": "OcaList(OcaTypedBlob)"
+        }
+      ]
+    },
+    "OcaProperty": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "ONo",
+          "type": "OcaUint32"
+        },
+        {
+          "name": "Descriptor",
+          "type": "OcaPropertyDescriptor"
+        }
+      ]
+    },
+    "OcaPropertyDescriptor": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "PropertyID",
+          "type": "OcaPropertyID"
+        },
+        {
+          "name": "BaseDataType",
+          "type": "OcaBaseDataType"
+        },
+        {
+          "name": "GetterMethodID",
+          "type": "OcaMethodID"
+        },
+        {
+          "name": "SetterMethodID",
+          "type": "OcaMethodID"
+        }
+      ]
+    },
+    "OcaPropertyID": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "DefLevel",
+          "type": "OcaUint16"
+        },
+        {
+          "name": "PropertyIndex",
+          "type": "OcaUint16"
+        }
+      ]
+    },
+    "OcaProtoObjectIdentification": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "POno",
+          "type": "OcaUint32"
+        },
+        {
+          "name": "ClassIdentification",
+          "type": "OcaClassIdentification"
+        }
+      ]
+    },
+    "OcaProtoPort": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "Owner",
+          "type": "OcaUint32"
+        },
+        {
+          "name": "ProtoID",
+          "type": "OcaPortID"
+        },
+        {
+          "name": "Name",
+          "type": "OcaString"
+        }
+      ]
+    },
+    "OcaProtoSignalPath": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "OutputProtoPort",
+          "type": "OcaProtoPort"
+        },
+        {
+          "name": "InputProtoPort",
+          "type": "OcaProtoPort"
+        }
+      ]
+    },
+    "OcaSignalPath": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "OutputPort",
+          "type": "OcaPort"
+        },
+        {
+          "name": "InputPort",
+          "type": "OcaPort"
+        }
+      ]
+    },
+    "OcaStream": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "ErrorNumber",
+          "type": "OcaUint16"
+        },
+        {
+          "name": "IDAdvertised",
+          "type": "OcaBlob"
+        },
+        {
+          "name": "Index",
+          "type": "OcaUint16"
+        },
+        {
+          "name": "Label",
+          "type": "OcaString"
+        },
+        {
+          "name": "LocalConnectorONo",
+          "type": "OcaUint32"
+        },
+        {
+          "name": "Priority",
+          "type": "OcaUint16"
+        },
+        {
+          "name": "RemoteConnectorIdentification",
+          "type": "OcaStreamConnectorIdentification"
+        },
+        {
+          "name": "Secure",
+          "type": "OcaBoolean"
+        },
+        {
+          "name": "Status",
+          "type": "OcaStreamStatus"
+        },
+        {
+          "name": "StreamParameters",
+          "type": "OcaBlob"
+        },
+        {
+          "name": "StreamType",
+          "type": "OcaStreamType"
+        }
+      ]
+    },
+    "OcaStreamConnectorIdentification": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "HostID",
+          "type": "OcaBlob"
+        },
+        {
+          "name": "NetworkAddress",
+          "type": "OcaBlob"
+        },
+        {
+          "name": "NodeID",
+          "type": "OcaBlob"
+        },
+        {
+          "name": "StreamConnectorID",
+          "type": "OcaBlob"
+        }
+      ]
+    },
+    "OcaTask": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "ID",
+          "type": "OcaUint32"
+        },
+        {
+          "name": "Label",
+          "type": "OcaString"
+        },
+        {
+          "name": "ProgramID",
+          "type": "OcaLibVolIdentifier"
+        },
+        {
+          "name": "GroupID",
+          "type": "OcaUint16"
+        },
+        {
+          "name": "TimeMode",
+          "type": "OcaTimeMode"
+        },
+        {
+          "name": "TimeSourceONo",
+          "type": "OcaUint32"
+        },
+        {
+          "name": "StartTime",
+          "type": "OcaTime"
+        },
+        {
+          "name": "Duration",
+          "type": "OcaFloat32"
+        },
+        {
+          "name": "ApplicationSpecificParameters",
+          "type": "OcaBlob"
+        }
+      ]
+    },
+    "OcaTaskOperationalState": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "Generic",
+          "type": "OcaTaskGenericState"
+        },
+        {
+          "name": "Details",
+          "type": "OcaList(OcaTypedBlob)"
+        }
+      ]
+    },
+    "OcaTaskStatus": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "ID",
+          "type": "OcaUint32"
+        },
+        {
+          "name": "State",
+          "type": "OcaTaskState"
+        },
+        {
+          "name": "ErrorCode",
+          "type": "OcaUint16"
+        }
+      ]
+    },
+    "OcaTaskStatusChangedEventData": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "TaskID",
+          "type": "OcaUint32"
+        },
+        {
+          "name": "ProgramID",
+          "type": "OcaLibVolIdentifier"
+        },
+        {
+          "name": "Status",
+          "type": "OcaTaskStatus"
+        }
+      ]
+    },
+    "OcaTime": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "Negative",
+          "type": "OcaBoolean"
+        },
+        {
+          "name": "Seconds",
+          "type": "OcaUint64"
+        },
+        {
+          "name": "Nanoseconds",
+          "type": "OcaUint32"
+        }
+      ]
+    },
+    "OcaTimeDeliveryParameters_StreamEndpoint": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "EndpointOwner",
+          "type": "OcaUint32"
+        },
+        {
+          "name": "EndpointID",
+          "type": "OcaUint32"
+        }
+      ]
+    },
+    "OcaTransferFunction": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "Frequency",
+          "type": "OcaList(OcaFloat32)"
+        },
+        {
+          "name": "Amplitude",
+          "type": "OcaList(OcaFloat32)"
+        },
+        {
+          "name": "Phase",
+          "type": "OcaList(OcaFloat32)"
+        }
+      ]
+    },
+    "OcaTypedBlob": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "ContentType",
+          "type": "OcaString"
+        },
+        {
+          "name": "Content",
+          "type": "OcaBlob"
+        }
+      ]
+    },
+    "OcaVersion": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "Major",
+          "type": "OcaUint32"
+        },
+        {
+          "name": "Minor",
+          "type": "OcaUint32"
+        },
+        {
+          "name": "Build",
+          "type": "OcaUint32"
+        },
+        {
+          "name": "Component",
+          "type": "OcaComponent"
+        }
+      ]
+    },
+    "OcaWhenPhysicalAbsolute": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "TimeRefONo",
+          "type": "OcaUint32"
+        },
+        {
+          "name": "Value",
+          "type": "OcaTime"
+        }
+      ]
+    },
+    "OcaWhenPhysicalRelative": {
+      "source": "occ",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "TimeRefONo",
+          "type": "OcaUint32"
+        },
+        {
+          "name": "Value",
+          "type": "OcaTime"
+        }
+      ]
+    }
+  }
+}

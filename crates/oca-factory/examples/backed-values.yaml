@@ -1,0 +1,46 @@
+network:
+  bind_address: 127.0.0.1
+  mdns: false
+objects:
+  - class: OcaDelay
+    role: Channel Delay
+    ono: 4096
+    initial_delay_time: 0.125
+    delay_time_min: 0.0
+    delay_time_max: 0.5
+  - class: OcaFrequencyActuator
+    role: Filter Frequency
+    ono: 4097
+    initial_frequency: 1000
+    frequency_min: 20
+    frequency_max: 20000
+  - class: OcaFloat32Actuator
+    role: Trim
+    ono: 4098
+    initial_setting: 0.5
+    setting_min: -1
+    setting_max: 1
+  - class: OcaFloat32Sensor
+    role: Temperature
+    ono: 4099
+    initial_reading: 24
+    reading_min: -20
+    reading_max: 85
+  - class: OcaBooleanSensor
+    role: Ready
+    ono: 4100
+    initial_reading: true
+  - class: OcaStringSensor
+    role: Display Text
+    ono: 4101
+    initial_reading: "Grün 🎛"
+    max_len: 12  # UTF-8 bytes
+  - class: OcaJsonSensor
+    role: Channel Status
+    ono: 4102
+    initial_value: '{"ready":true,"label":"Grün 🎛"}'
+  - class: OcaJsonActuator
+    role: Channel Settings
+    ono: 4103
+    initial_value: '{"label":"Grün 🎛"}'
+    max_len: 3600  # UTF-8 bytes

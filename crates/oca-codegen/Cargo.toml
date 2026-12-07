@@ -1,0 +1,14 @@
+[package]
+name = "oca-codegen"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "AES70 / OCA device stack — build-time generator turning a YAML device description into Rust."
+
+[dependencies]
+oca-factory = { path = "../oca-factory" }
+
+[lints]
+workspace = true

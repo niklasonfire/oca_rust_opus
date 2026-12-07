@@ -1,0 +1,29 @@
+[package]
+name = "oca-net"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "AES70 / OCA device stack — std-only transport and discovery (oca-net)."
+
+[dependencies]
+oca-device = { workspace = true, features = ["alloc"] }
+
+# Pure-Rust mDNS/DNS-SD responder. `default-features = false` drops the optional
+# `async` (flume async support) and `logging` (the `log` crate) features — the
+# discovery module only uses the synchronous, channel-based API.
+mdns-sd = { version = "0.21", default-features = false }
+
+[dev-dependencies]
+# The integration tests hand-build a device and hand-encode the controller's PDUs, so they
+# name the class library and the identity types directly rather than through re-exports.
+oca-types = { workspace = true }
+oca-codec = { workspace = true, features = ["alloc"] }
+oca-core = { workspace = true, features = ["alloc"] }
+oca-classes = { workspace = true, features = ["alloc"] }
+# Set SO_LINGER to zero to exercise a TCP reset from safe test code.
+socket2 = "0.6"
+
+[lints]
+workspace = true

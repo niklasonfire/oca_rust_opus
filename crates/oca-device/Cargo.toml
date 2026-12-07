@@ -1,0 +1,25 @@
+[package]
+name = "oca-device"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "AES70 (OCA) device runtime: session lifecycle, keep-alive, the OCP.1 command pump, the subscription registry and notification fan-out. Transport-agnostic, `no_std`."
+
+[dependencies]
+oca-types = { workspace = true }
+oca-codec = { workspace = true }
+oca-core = { workspace = true }
+oca-classes = { workspace = true }
+
+[features]
+default = ["alloc"]
+## Enables host-sized subscription storage and forwards the lower crates' `alloc` features.
+## Default construction uses the inline
+## pending command table. Only oca-core's explicit capacity constructor can allocate
+## pending command storage, once at construction. Marshalling buffers are caller-supplied.
+alloc = ["oca-core/alloc", "oca-codec/alloc", "oca-classes/alloc"]
+
+[lints]
+workspace = true

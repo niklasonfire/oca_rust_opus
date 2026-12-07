@@ -1,0 +1,17 @@
+# A device whose author has a hard RAM budget and means it.
+#
+# The derived `SESSION_BUFFER` for four objects is larger than 1024 bytes; stating 1024
+# without `accept_undersized` fails the build and names the derived value. With the key,
+# the build succeeds and the generated constant is marked forced — see
+# `tests/forced_buffers.rs`, which asserts both halves, and
+# `docs/adr/0007-generated-device-tree-and-buffers.md` for why forcing has to be spelled out.
+device:
+  name: Budget Device
+
+buffers:
+  session: 1024
+  accept_undersized: true
+
+objects:
+  - role: Switch
+    class: OcaSwitch

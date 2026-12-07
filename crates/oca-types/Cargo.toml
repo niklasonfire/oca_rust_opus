@@ -1,0 +1,20 @@
+[package]
+name = "oca-types"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "AES70 / OCA scalar and identity types. `no_std`, no allocator."
+
+# oca-codec depends on oca-types (for the identity types and, now, for the
+# Encode/Decode impls of the generated enums/structs -- see the module docs
+# of tools/generate_types.py), so oca-types cannot take it as a normal
+# dependency without a build cycle. A *dev*-dependency is fine: Cargo only
+# needs it to build this crate's own `tests/` binaries, never its library
+# target, so there is no cycle for the library graph.
+[dev-dependencies]
+oca-codec = { workspace = true }
+
+[lints]
+workspace = true

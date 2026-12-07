@@ -1,0 +1,33 @@
+# oca-conformance's own options. Zephyr's own Kconfig tree is sourced at the end, as every
+# application Kconfig must.
+
+menu "oca-conformance"
+
+config OCA_CONFORMANCE_PORT
+	int "TCP port to serve OCP.1 on"
+	default 65000
+	help
+	  The de-facto OCP.1 port, and the one scripts/run-conformance.sh defaults to.
+
+config OCA_CONFORMANCE_TRACE
+	bool "Print the raw event log to the console"
+	help
+	  Builds the staticlib with its `trace` cargo feature and prints every dispatched
+	  command and every outbound PDU to the console, prefixed with `oca-trace: `.
+
+	  That stream is the **raw event log** `oca-factory trace-replay` normalises into a
+	  **golden trace**, which is ADR-0008's pass criterion for this build. It is a
+	  diagnostic, not part of the shipping ABI: an image built without this option has
+	  exactly the five entry points ADR-0006 specifies.
+
+config OCA_CONFORMANCE_TIMING
+	bool "Measure wall time in the native simulator's TCP loop"
+	depends on BOARD_NATIVE_SIM && EXTERNAL_LIBC
+	help
+	  Print phase totals when the last connection closes. Use the host
+	  monotonic clock so the measurements include time spent running
+	  between simulator ticks.
+
+endmenu
+
+source "Kconfig.zephyr"

@@ -1,0 +1,19 @@
+[package]
+name = "oca-codec"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "OCP.1 (AES70-3) wire codec: base-type marshalling, PDU framing and a streaming frame reader. `no_std`, allocation-optional."
+
+[dependencies]
+oca-types = { workspace = true }
+
+[features]
+default = ["alloc"]
+## Enables the growable `Vec<u8>` writer and the owned decode helpers.
+alloc = []
+
+[lints]
+workspace = true

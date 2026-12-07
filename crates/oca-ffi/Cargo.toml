@@ -1,0 +1,53 @@
+[package]
+name = "oca-ffi"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "AES70 / OCA device stack — the embedded seam: a sans-io staticlib behind a C ABI (ADR-0006)."
+
+[lib]
+# A `staticlib` and nothing else. There is no `rlib`, so nothing in this workspace can
+# depend on this crate — which is the point: its only consumer is a C linker, and the
+# `#[panic_handler]` below would collide with `std`'s in any Rust binary that linked it.
+crate-type = ["staticlib"]
+# No Rust test target may be built from this crate: a unit-test or doc-test harness links
+# `std`, and `std`'s `panic_impl` collides with the `#[panic_handler]` a `no_std` staticlib
+# must supply. The C program in `host/` is this crate's test, driven by
+# `scripts/run-ffi-conformance.sh`.
+test = false
+doctest = false
+bench = false
+
+[features]
+default = []
+# Adds the diagnostic command hook `oca_trace` so a host can record the golden trace
+# described in ADR-0008. Off by default. See ADR-0006 and ADR-0011 for the device ABI.
+trace = []
+# Adds `oca_panic_probe()`, which panics on purpose. It exists so a port can show — once,
+# in its own build — that this crate's `#[panic_handler]` reaches the RTOS's fatal-error
+# path instead of doing something undefined (issue #11). Off by default, and a build that
+# ships it has a deliberate crash in its ABI.
+panic-probe = []
+
+[dependencies]
+oca-types = { workspace = true }
+oca-codec = { workspace = true }
+oca-core = { workspace = true }
+oca-classes = { workspace = true }
+oca-device = { workspace = true }
+
+[build-dependencies]
+oca-codegen = { path = "../oca-codegen" }
+
+# Not `workspace = true`: the workspace forbids `unsafe_code`, and a C ABI cannot be
+# written under `forbid` — `#[no_mangle]` alone is rejected by it. This crate is the one
+# ADR-0006 permits to say `deny` instead, with an `#[allow(unsafe_code)]` on each item that
+# needs it. The other seven crates keep `forbid` untouched.
+[lints.rust]
+unsafe_code = "deny"
+missing_debug_implementations = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

@@ -1,0 +1,166 @@
+# Issue #14 / ADR-0008: run the Zephyr conformance gate in CI.
+#
+# This workflow does not reimplement the harness. It reproduces the single command
+# docs/dev/zephyr-conformance.md and docs/dev/zephyr-container.md document for a human:
+#
+#   scripts/run-zephyr-conformance.sh
+#
+# That script builds the pinned image (docker/zephyr-build/Dockerfile, tagged and digest-
+# pinned), builds both Zephyr images inside it, brings up a TAP interface, runs the
+# unmodifiable AES70.js oracle against the simulator over Zephyr's own TCP/IP stack, and
+# compares the run's normalised trace against the committed tests/golden/conformance-trace.txt
+# — failing the build if they diverge (exit 3, naming the first mismatching command), if the
+# oracle itself fails (exit 2), if a staticlib links an allocator (exit 4), or if either
+# memory gate from issue #13 trips (exit 5 buffer margin, exit 6 stack high-water mark). The
+# script's own --cap-add=NET_ADMIN/--device=/dev/net/tun/--user root docker invocation is
+# what gives the container the capability and the device node the TAP interface needs; this
+# workflow supplies nothing extra there on purpose, so the reproduction command stays exactly
+# what a contributor runs by hand. If it and the docs ever disagree, one of them is wrong.
+#
+# If a future runner refuses --cap-add=NET_ADMIN (GitHub-hosted ubuntu-latest does not; this
+# was verified against the pinned image before this workflow was added), the harness fails
+# with a clear message naming the missing capability or device rather than a result that looks
+# like a protocol bug. ADR-0008 records an untried user-namespace fallback for that case
+# (`unshare --user --map-root-user --net`) — a change to make there, not here, since it
+# belongs in scripts/run-zephyr-conformance.sh's own docker invocation.
+name: Zephyr conformance
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zephyr-conformance-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  host:
+    name: Host tests and C ABI
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check that local reference files are untracked
+        run: |
+          ignored=$(git ls-files --cached --ignored --exclude-standard)
+          if [[ -n "$ignored" ]]; then
+            printf 'Tracked local files:\n%s\n' "$ignored" >&2
+            exit 1
+          fi
+      - run: cargo test --locked
+      - run: cargo build --locked -p oca-ffi --no-default-features
+
+  zephyr-conformance:
+    runs-on: ubuntu-latest
+    # Keep the golden and large-tree cases within one budget. The large-tree
+    # probes, Explorer and first sweep case share the same Cargo and Zephyr build.
+    timeout-minutes: 40
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The pinned image is 33.7 GB extracted — zephyr-build carries every SDK toolchain,
+      # and the pin is by digest, so there is no smaller variant to reach for without
+      # reopening ADR-0008's reproducibility decision. A GitHub-hosted ubuntu-latest runner
+      # does not have that much free on the root filesystem: run 33066305023, the first this
+      # workflow ever produced, died in the pull with
+      #
+      #   failed to register layer: write /usr/lib/llvm-20/.../arm_mve.h: no space left on device
+      #
+      # after 85 s of extraction. That is a runner-provisioning failure and not a protocol
+      # one, but it is indistinguishable from a red gate on the pull request, so the reclaim
+      # belongs here rather than in a runbook. Two of them, because neither alone clears
+      # 33.7 GB:
+      #
+      #   1. delete the preinstalled toolchains this job never uses. .NET, the Android SDK
+      #      and GHC are the three large ones; none is reachable from a Rust/Zephyr build.
+      #   2. move Docker's data-root onto /mnt, the runner's larger ephemeral disk. The image
+      #      is written there instead of onto the root filesystem that just ran out.
+      #
+      # Both are guarded so this step is a harmless no-op on a self-hosted runner that has
+      # neither the preinstalled trees nor a separate /mnt. `df` before and after is there so
+      # that the next time this fails, the log says how much room there actually was.
+      - name: Make room for the pinned Zephyr image
+        run: |
+          set -eux
+          df -h / /mnt || true
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+                      /usr/local/.ghcup /usr/share/swift /usr/local/share/boost \
+                      /opt/hostedtoolcache/CodeQL
+          if mountpoint -q /mnt; then
+            # Stopping the socket unit as well: leaving it armed lets systemd restart the
+            # daemon under the old data-root the moment anything touches /var/run/docker.sock.
+            sudo systemctl stop docker.socket docker
+            sudo mkdir -p /mnt/docker
+            printf '{ "data-root": "/mnt/docker" }\n' | sudo tee /etc/docker/daemon.json
+            sudo systemctl start docker
+            docker info --format 'docker data-root: {{.DockerRootDir}}'
+          fi
+          df -h / /mnt || true
+
+      # The exact reproduction command from docs/dev/zephyr-conformance.md and
+      # docs/dev/zephyr-container.md. No flags: the default board (native_sim/native/64),
+      # port and golden file, both the shipping-ABI and traced images, teardown on success
+      # and on failure. docker is preinstalled and usable without sudo on GitHub-hosted
+      # ubuntu-latest runners, which is everything the script's outer half needs — it builds
+      # docker/zephyr-build/Dockerfile itself and re-enters the image with
+      # --user root --cap-add=NET_ADMIN --device=/dev/net/tun (ADR-0008) to create the TAP
+      # interface `zeth` inside the container's own network namespace.
+      - name: Run the Zephyr conformance harness
+        run: scripts/run-zephyr-conformance.sh
+
+      - name: Run multi-runtime conformance in the pinned image
+        run: |
+          source scripts/lib/zephyr-build.sh
+          docker run --rm -v "$PWD:/workdir:ro" -w /workdir "$OCA_ZEPHYR_IMAGE" \
+            scripts/run-multi-runtime-conformance.sh
+
+      - name: Run the large-tree host oracle and size sweep
+        if: ${{ !cancelled() }}
+        run: |
+          source scripts/lib/zephyr-build.sh
+          docker run --rm --user root -v "$PWD:/workdir" -w /workdir "$OCA_ZEPHYR_IMAGE" \
+            env OCA_LARGE_HOST_CARGO_DIR=/workdir/target/large-host-cargo \
+            scripts/run-large-tree-host-conformance.sh
+
+      - name: Run large-tree conformance and memory gates
+        if: ${{ !cancelled() }}
+        env:
+          OCA_ZEPHYR_LARGE_BUILD_DIR: /workdir/target/large-zephyr-build
+          OCA_LARGE_HOST_CARGO_DIR: /workdir/target/large-host-cargo
+        run: |
+          scripts/run-zephyr-conformance.sh --no-golden --property-load \
+            --yaml crates/oca-factory/tests/fixtures/large-tree.yaml
+
+      - name: Enumerate the large tree with AES70.js
+        if: ${{ !cancelled() }}
+        env:
+          OCA_ZEPHYR_LARGE_BUILD_DIR: /workdir/target/large-zephyr-build
+          OCA_LARGE_HOST_CARGO_DIR: /workdir/target/large-host-cargo
+        run: |
+          scripts/run-zephyr-conformance.sh --enumerate \
+            --yaml crates/oca-factory/tests/fixtures/large-tree.yaml
+
+      - name: Find the largest passing Zephyr size in the sweep
+        if: ${{ !cancelled() }}
+        env:
+          OCA_ZEPHYR_LARGE_BUILD_DIR: /workdir/target/large-zephyr-build
+        run: scripts/run-zephyr-conformance.sh --sweep
+
+      # scripts/run-zephyr-conformance.sh sets KEEP=1 and copies both simulator consoles,
+      # the raw event log and the normalised trace into target/zephyr-conformance/ on most
+      # failure paths (a trace mismatch, an oracle failure, either memory gate) so the first
+      # diverging command and the two memory-gate numbers are not just in the scrollback.
+      # This step only fires when that directory exists, so it is a no-op on success and on
+      # the setup failures (missing docker, missing capability) that exit before any image
+      # has run.
+      - name: Upload conformance artifacts
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: zephyr-conformance-${{ github.run_id }}
+          path: target/zephyr-conformance/
+          if-no-files-found: ignore
+          retention-days: 14

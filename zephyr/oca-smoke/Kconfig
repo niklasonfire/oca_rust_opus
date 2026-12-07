@@ -1,0 +1,20 @@
+# oca-smoke's own options. Zephyr's own Kconfig tree is sourced at the end, as every
+# application Kconfig must.
+
+menu "oca-smoke"
+
+config OCA_SMOKE_PANIC_PROBE
+	bool "Call oca_panic_probe() after the canned run"
+	help
+	  Builds the staticlib with its `panic-probe` cargo feature and calls the entry
+	  point that panics on purpose, once the canned exchange has finished.
+
+	  This exists to answer one question with evidence: a Rust panic in a no_std
+	  staticlib goes to a #[panic_handler] that calls abort(), and on an RTOS abort()
+	  is supposed to reach the fatal-error handler rather than return, spin or corrupt
+	  memory. An image built with this option should print Zephyr's fatal-error banner
+	  and stop. Never enable it in an image that is meant to keep running.
+
+endmenu
+
+source "Kconfig.zephyr"

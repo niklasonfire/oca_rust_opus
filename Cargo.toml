@@ -1,0 +1,71 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/oca-types",
+    "crates/oca-codec",
+    "crates/oca-core",
+    "crates/oca-classes",
+    "crates/oca-device",
+    "crates/oca-net",
+    "crates/oca-factory",
+    "crates/oca-codegen",
+    "crates/oca-generated-tree",
+    "crates/oca-ffi",
+]
+
+# `oca-ffi` is a member but not a default member, and that is a hard requirement rather
+# than a preference. Cargo's v2 resolver unifies features across every package built in one
+# invocation, and `oca-net` and `oca-factory` both ask for `oca-device/alloc`. A plain
+# `cargo build` would therefore switch `alloc` on underneath the one crate that links as a
+# `staticlib` with no `std`, and the link fails with "no global memory allocator found".
+# Building it on its own keeps the resolution honest:
+#
+#     cargo build  --locked -p oca-ffi --no-default-features
+#     cargo clippy --locked -p oca-ffi --all-targets --all-features
+#
+# `scripts/run-ffi-conformance.sh` does exactly that before it links the C program.
+default-members = [
+    "crates/oca-types",
+    "crates/oca-codec",
+    "crates/oca-core",
+    "crates/oca-classes",
+    "crates/oca-device",
+    "crates/oca-net",
+    "crates/oca-factory",
+    "crates/oca-codegen",
+    "crates/oca-generated-tree",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT"
+repository = "https://github.com/niklasonfire/oca_rust_opus"
+
+[workspace.dependencies]
+oca-types = { path = "crates/oca-types", default-features = false }
+oca-codec = { path = "crates/oca-codec", default-features = false }
+oca-core = { path = "crates/oca-core", default-features = false }
+oca-classes = { path = "crates/oca-classes", default-features = false }
+oca-device = { path = "crates/oca-device", default-features = false }
+oca-net = { path = "crates/oca-net" }
+
+# A `no_std` `staticlib` will not link with unwinding — rustc rejects it outright — so both
+# profiles abort, and `crates/oca-ffi` supplies the `#[panic_handler]` that goes with it.
+# This is also the correct semantic for the seam: unwinding across a C ABI boundary is
+# undefined (ADR-0006). Cargo has no per-package profile, so the setting is workspace-wide;
+# it is ignored for the `test` and `bench` profiles, which keep unwinding so the test
+# harness can report a failure rather than take the process down.
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }

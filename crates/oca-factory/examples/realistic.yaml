@@ -1,0 +1,93 @@
+# Two input channels with controls and nested sends, plus room-temperature sensors.
+# Explicit ONos on the new controls preserve the auto-assigned numbers of existing objects.
+device:
+  name: Rack Unit 3000
+  manufacturer: Acme Audio
+  model: RU-3000
+  version: 1.4.2
+  serial_number: RU3000-00042
+
+network:
+  port: 65000
+  mdns: true
+  mdns_name: Rack Unit 3000
+
+objects:
+  - role: Input Channel 1
+    class: OcaBlock
+    objects:
+      - role: Mute
+        class: OcaSwitch
+        positions: ["Off", "On"]
+        initial_position: 1
+      - role: Phantom Power
+        class: OcaSwitch
+        positions: ["Off", "On"]
+      - role: Compressor
+        class: OcaDynamics
+        function: compress
+        ratio: 3.0
+        threshold: -18.0
+        attack_time: 0.01
+        release_time: 0.25
+        detector_law: rms
+        threshold_presentation_units: dBu
+      - role: Gain
+        class: OcaGain
+        ono: 5001
+        initial_gain: -6.0
+        gain_min: -72.0
+        gain_max: 9.0
+      - role: Signal Mute
+        class: OcaMute
+        ono: 5002
+        initial_state: unmuted
+      - role: Pan Balance
+        class: OcaPanBalance
+        ono: 5005
+        initial_position: -0.25
+        position_min: -0.75
+        position_max: 0.5
+        midpoint_gain: -4.5
+      - role: Sends
+        class: OcaBlock
+        ono: 5007
+        objects:
+          - role: Aux 1
+            class: OcaBlock
+            ono: 5008
+            objects:
+              - role: Level
+                class: OcaGain
+                ono: 5009
+              - role: Assign
+                class: OcaSwitch
+                ono: 5010
+                positions: ["Off", "On"]
+
+  - role: Input Channel 2
+    class: OcaBlock
+    objects:
+      - role: Mute
+        class: OcaSwitch
+        positions: ["Off", "On"]
+      - role: Gain
+        class: OcaGain
+        ono: 5003
+      - role: Signal Mute
+        class: OcaMute
+        ono: 5004
+      - role: Pan Balance
+        class: OcaPanBalance
+        ono: 5006
+
+  - role: Room Temperature
+    class: OcaTemperatureSensor
+    initial_reading: 21.5
+    reading_min: -10
+    reading_max: 60
+
+  - role: Fixed Room Sensor
+    class: OcaTemperatureSensor
+    ono: 5000
+    initial_reading: 19.0
