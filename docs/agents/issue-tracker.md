@@ -12,7 +12,9 @@ Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all o
 - **Close**: `gh issue close <number> --comment "..."`
 
 Infer the repo from `git remote -v`; `gh` does this automatically when run inside a clone. The
-remote is `niklasonfire/oca_rust_opus`.
+remote is `niklasonfire/oca_rust`.
+Use `--repo niklasonfire/oca_rust` from forks and the [triage label mapping](triage-labels.md).
+Submit changes in pull requests.
 
 ## Pull requests as a triage surface
 

@@ -4,7 +4,7 @@ Project rules for the `codex-ticket` skill. The orchestrator reads this file at 
 
 ## Defaults
 
-- Base branch: `main` (remote `git@github.com:niklasonfire/oca_rust_opus.git`)
+- Base branch: `main` (remote `git@github.com:niklasonfire/oca_rust.git`)
 - Worktree root: `.claude/worktrees` (worktree `codex-<N>`; git-ignored via `.gitignore`)
 - Model / effort: `gpt-6.2-sol` / `high`
 - Sandbox: `workspace-write` (probe `codex sandbox -c sandbox_mode='"workspace-write"' -- touch .probe` passed on this host). Add `WRITABLE="<repo>/.git $HOME/.cargo $HOME/.local"` so Codex can commit from the worktree and use the cargo cache.
@@ -13,22 +13,22 @@ Project rules for the `codex-ticket` skill. The orchestrator reads this file at 
 
 ## Tracker
 
-GitHub issues on `niklasonfire/oca_rust_opus` (conventions: `docs/agents/issue-tracker.md`). On this host only `gh api` (REST) works; `gh issue`/`gh pr` porcelain and GraphQL fail:
+GitHub issues on `niklasonfire/oca_rust` (conventions: `docs/agents/issue-tracker.md`). On this host only `gh api` (REST) works; `gh issue`/`gh pr` porcelain and GraphQL fail:
 
-- Read: `gh api repos/niklasonfire/oca_rust_opus/issues/<n>` and `.../issues/<n>/comments`
-- Comment: `gh api repos/niklasonfire/oca_rust_opus/issues/<n>/comments -F body=@<file>`
-- Close: `gh api -X PATCH repos/niklasonfire/oca_rust_opus/issues/<n> -f state=closed -f state_reason=completed`
+- Read: `gh api repos/niklasonfire/oca_rust/issues/<n>` and `.../issues/<n>/comments`
+- Comment: `gh api repos/niklasonfire/oca_rust/issues/<n>/comments -F body=@<file>`
+- Close: `gh api -X PATCH repos/niklasonfire/oca_rust/issues/<n> -f state=closed -f state_reason=completed`
 - Blockers: native issue dependencies (see `docs/agents/issue-tracker.md`)
 
 ## Orchestrator reading
 
-- `CONTEXT.md` (glossary, conformance floor, wire facts, constraints)
+- `STACK-CONFORMANCE.md` (glossary, conformance floor, wire facts, constraints)
 - `docs/adr/` index; the ADRs touching the ticket's area
 - `docs/dev/conformance-status.md`, `docs/dev/golden-trace.md` for anything that changes wire behaviour
 
 ## Codex reading
 
-- `CONTEXT.md` (use its terms)
+- `GLOSSARY.md` (use its terms)
 - `docs/adr/*.md` touching the area (always 0001, 0004, 0006, 0007 for core/device changes)
 - `docs/dev/golden-trace.md`, `docs/dev/conformance-status.md` when behaviour on the wire changes
 - `.agents/skills/rust-best-practices/SKILL.md`
@@ -40,7 +40,7 @@ GitHub issues on `niklasonfire/oca_rust_opus` (conventions: `docs/agents/issue-t
 - No `unsafe` outside `oca-ffi` (`#![forbid(unsafe_code)]`).
 - Class/type definitions are generated (`tools/generate_classes.py` from `docs/spec/*.json`), never hand-transcribed; regenerate, do not hand-edit `src/generated/`.
 - Golden trace `tests/golden/conformance-trace.txt` changes only when wire behaviour is meant to change; the diff is the behaviour diff (ADR-0008).
-- Value+range getters report real bounds on every construction path (CONTEXT.md, conformance floor).
+- Value+range getters report real bounds on every construction path (STACK-CONFORMANCE.md, conformance floor).
 - Nothing vendor- or gateway-specific in the stack: seams stay generic.
 
 ## Checks
@@ -55,7 +55,7 @@ Output into `$R/verify/`:
 - Full test suite: `cargo test --locked` (default members; baseline after #20: 684 passed, 0 failed, 5 ignored)
 - Known failures (not ours, acceptable): none. Ignored by design: 3 `oca-net` and 1 `oca-factory` (`runtime_mdns`) real-mDNS tests, 1 doctest; run the mDNS ones with `-- --ignored` when discovery code changes.
 - AES70.js oracle and golden trace: `scripts/run-golden-trace.sh` needs `.reference/aes70js-testsuite` (not present on this host); CI (`.github/workflows/zephyr-conformance.yml`) runs the oracle and golden-trace diff on the Zephyr build of `crates/oca-factory/examples/realistic.yaml`, then `scripts/run-multi-runtime-conformance.sh` (oracle against two `DeviceRuntime`s of one host process) in the pinned image, for every push. CI runs no cargo test/clippy/fmt; those are the orchestrator's job.
-- CI gate: push `codex/issue-<N>`, require a green run on its head SHA (`gh api "repos/niklasonfire/oca_rust_opus/actions/runs?head_sha=<sha>"`) before ff-merge; delete the remote branch after merge.
+- CI gate: push `codex/issue-<N>`, require a green run on its head SHA (`gh api "repos/niklasonfire/oca_rust/actions/runs?head_sha=<sha>"`) before ff-merge; delete the remote branch after merge.
 
 ## Forbidden paths
 

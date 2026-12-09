@@ -47,7 +47,7 @@ Zephyr TCP/IP stack, and the pass criterion is a golden trace.**
 ### Simulated time is the first thing to get right
 
 `native_sim` runs its clock as fast as it can by default. The oracle is a Node process on the
-host wall clock. `CONTEXT.md` records the consequence:
+host wall clock. `STACK-CONFORMANCE.md` records the consequence:
 
 > Dead-peer timeout is 3 missed heartbeat intervals.
 

@@ -81,7 +81,7 @@ golden corpus and feeds it pseudo-random noise; a panic fails the suite.
 
 ## Where AES70.js overrules AES70-3-2024
 
-Per CONTEXT.md, AES70.js wins. Recorded here as required.
+Per STACK-CONFORMANCE.md, AES70.js wins. Recorded here as required.
 
 ### 1. `ProtocolVersion` is 4, not 1
 

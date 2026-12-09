@@ -233,7 +233,7 @@ behaviour — which makes the generated `OcaBlock` a two-line delegation.
 
 ## Where AES70.js overrules the standard, or the standard is silent
 
-Per `CONTEXT.md`, AES70.js wins.
+Per `STACK-CONFORMANCE.md`, AES70.js wins.
 
 1. **`LockTotal` and `LockReadOnly` are legacy names.** They refer to
    `SetLockNoReadWrite` and `SetLockNoWrite`. The generated metadata records

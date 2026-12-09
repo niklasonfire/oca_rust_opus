@@ -91,7 +91,7 @@ note: the lint level is defined here
 
 `oca-ffi` therefore sets `deny(unsafe_code)` — not `forbid` — and carries `#[allow(unsafe_code)]`
 on each individual FFI item. The seven existing crates keep `forbid` unchanged, so the
-project-wide claim in `CONTEXT.md` narrows to a precise one: *no `unsafe` outside the FFI
+project-wide claim in `STACK-CONFORMANCE.md` narrows to a precise one: *no `unsafe` outside the FFI
 shim*, enforced by the compiler in both directions.
 
 ### Panics abort

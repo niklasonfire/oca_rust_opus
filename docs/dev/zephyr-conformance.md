@@ -55,7 +55,7 @@ network stack, silently turning this run back into the thing ADR-0008 rejected.
 ## The trap that dominates the ticket: simulated time
 
 `native_sim` advances its clock as fast as it can. The oracle is a Node process on the host
-wall clock. `CONTEXT.md` records the consequence:
+wall clock. `STACK-CONFORMANCE.md` records the consequence:
 
 > Dead-peer timeout is 3 missed heartbeat intervals.
 

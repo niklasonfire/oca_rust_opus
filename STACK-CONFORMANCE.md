@@ -1,4 +1,4 @@
-# CONTEXT
+# Stack conformance and implementation notes
 
 Pure-Rust AES70 (OCA) **device** stack, plus a command-line factory that spawns
 devices from YAML descriptions.
@@ -8,7 +8,7 @@ must discover a spawned device, enumerate its object tree, read/write properties
 receive notifications. The tighter automated loop is AES70.js's device conformance
 suite (`node tests/device.js tcp:127.0.0.1:65000`).
 
-## Vocabulary
+## Conformance terminology and implementation
 
 | Term | Meaning |
 | --- | --- |

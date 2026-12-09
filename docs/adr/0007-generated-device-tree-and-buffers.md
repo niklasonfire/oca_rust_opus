@@ -9,7 +9,7 @@ run, issue #13)
 `oca-factory` reads a YAML description and builds a `Device` at run time. On an embedded
 target there is no filesystem and no heap, so that path does not exist. Something must
 produce a tree anyway, and the oracle is strict about what it accepts: every `ONo` ≥ 4096,
-every `Role` non-empty and unique among siblings, and — per `CONTEXT.md` — a real min and max
+every `Role` non-empty and unique among siblings, and — per `STACK-CONFORMANCE.md` — a real min and max
 on every property whose getter returns `(value, min, max)`, because the suite *sets the
 property to both*.
 
@@ -111,7 +111,7 @@ conformance gate reports its margin loudly.
 ### The outbound buffer is the one that binds first
 
 `RECOMMENDED_DEVICE_BUFFER` is 8192 (with floors of 64 / 128 / 192 for events, parameters and
-outbound). `GetMembersRecursive` returns the whole tree in **one** response, and `CONTEXT.md`
+outbound). `GetMembersRecursive` returns the whole tree in **one** response, and `STACK-CONFORMANCE.md`
 calls that method "the gate — every later test depends on it". So a growing tree pressures the
 *outbound* buffer before the session buffer. Both constants are derived from the same
 `OBJECT_COUNT` for that reason.
