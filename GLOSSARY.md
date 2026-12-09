@@ -10,6 +10,7 @@ Vocabulary for the AES70 Device stack and its conformance tests.
 | **OCC** | OCA Class Structure — the class tree every device exposes (AES70-2). |
 | **OCP.1** | The TCP/IP binary protocol carrying OCA (AES70-3). |
 | **Device** | An AES70 server that presents a tree of control objects. |
+| **Device runtime** | A running instance of a Device that serves Controller sessions. |
 | **Controller** | An AES70 client that discovers or interacts with a Device. |
 | **Controller session** | One Controller connection to a Device. |
 | **ONo** | Object Number. `u32`, unique per device, nonzero. 1–4095 reserved. |
@@ -32,4 +33,6 @@ Vocabulary for the AES70 Device stack and its conformance tests.
 | **Interactive Zephyr run** | A Zephyr Device run for manual Controller testing. |
 | **Trace equivalence** | Agreement between normalized traces on command outcomes and their associated outputs. |
 | **Property backing** | The source of a property value whose state is managed outside the Device object. |
-| **Deferred command** | A command whose response waits for a later completion from its backing. |
+| **Deferred property command** | A Controller Get or Set whose outcome is supplied later by its property backing. |
+| **Completion ticket** | The single-use capability for completing one deferred property command. |
+| **External property change** | A change originating outside a Controller Set, such as a sensor reading or a hardware control change. |

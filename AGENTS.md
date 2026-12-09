@@ -24,8 +24,8 @@ Use the default Matt Pocock triage labels. See the
 
 ### Domain docs
 
-Use [GLOSSARY.md](GLOSSARY.md) for stack vocabulary. Read the relevant ADRs
-before changing behavior. See [Domain docs](docs/agents/domain.md) for the
+Use [GLOSSARY.md](GLOSSARY.md) for stack vocabulary in issues, code, tests,
+and docs. Read the relevant ADRs before changing behavior. See [Domain docs](docs/agents/domain.md) for the
 single-context layout.
 
 ## Verification
